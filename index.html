@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeEats | Fine Dining & Cocktails</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.png" alt="LuxeEats" class="nav-logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#logistics">Delivery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="cart-btn" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i> <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Exquisite Flavors <br> Delivered to Your Door</h1>
+            <p>From artisan kitchens to your table. Experience the height of culinary craft.</p>
+            <a href="#menu" class="cta-btn">Explore Menu</a>
+        </div>
+    </header>
+
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title">Signature Delicacies</h2>
+            <div class="grid" id="food-grid">
+                </div>
+
+            <h2 class="section-title">Craft Cocktails</h2>
+            <div class="grid" id="cocktail-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="logistics" class="logistics-section">
+        <div class="container flex-row">
+            <div class="logistics-img">
+                <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=600" alt="Delivery Guy">
+            </div>
+            <div class="logistics-text">
+                <h2>Fast & Secure Logistics</h2>
+                <p>We use eco-friendly thermal packaging to ensure your food arrives at the perfect temperature. Our fleet covers a 20-mile radius with real-time GPS tracking.</p>
+                <ul>
+                    <li><i class="fas fa-bolt"></i> 30-Minute Average Delivery</li>
+                    <li><i class="fas fa-shield-alt"></i> Contactless Drop-off</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Live Tracking</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonial-section">
+        <h2 class="section-title">What Our Guests Say</h2>
+        <div class="testimonial-grid">
+            <div class="t-card">
+                <p>"The Truffle Pasta was life-changing. Delivery was faster than expected!"</p>
+                <h4>- Sarah J.</h4>
+            </div>
+            <div class="t-card">
+                <p>"Best Old Fashioned I've had outside of a high-end lounge. Packaging is top notch."</p>
+                <h4>- Marcus V.</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+    <div class="container flex-row">
+        <div class="contact-form-container">
+            <h2>Send us a Message</h2>
+            <p>Our concierge team typically responds within 15 minutes.</p>
+            
+            <form action="https://formspree.io/f/your-id-here" method="POST" class="styled-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>How can we help?</label>
+                    <select name="subject">
+                        <option value="order-issue">Issue with an Order</option>
+                        <option value="catering">Catering Inquiry</option>
+                        <option value="feedback">General Feedback</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="5" placeholder="Tell us everything..."></textarea>
+                </div>
+                <button type="submit" class="cta-btn">Send Message</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <div class="info-box">
+                <h3><i class="fas fa-truck"></i> Logistics Hub</h3>
+                <p>Global HQ: 123 Gourmet Way, Culinary District.</p>
+                <p><strong>Operating Hours:</strong> 8:00 AM - 2:00 AM</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Connect With Us</h3>
+                <div class="social-grid">
+                    <a href="https://wa.me/yourphone" class="social-item whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://instagram.com/yourprofile" class="social-item instagram">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="https://snapchat.com/add/youruser" class="social-item snapchat">
+                        <i class="fab fa-snapchat-ghost"></i> Snapchat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="chat-wrapper">
+    <div id="chat-box" class="chat-box">
+        <div class="chat-header">
+            <span>LuxeEats Support</span>
+            <button onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="message bot">Hello! 👋 How can I help you with your order today?</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-msg" placeholder="Type a message...">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <button class="chat-trigger" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button onclick="toggleCart()" class="close-cart">&times;</button>
+    </div>
+    <div class="cart-body" id="cart-items">
+        <!-- Items will be rendered here -->
+    </div>
+    <div class="cart-footer">
+        <div class="subtotal">
+            <span>Subtotal</span>
+            <strong>$<span id="cart-subtotal">0.00</span></strong>
+        </div>
+        <button class="cta-btn checkout-btn" style="width:100%; margin-top:15px; padding:14px;">
+            Proceed to Checkout
+        </button>
+        <p style="text-align:center; font-size:0.85rem; margin-top:12px; color:#777;">
+            Delivery & service fees added at checkout
+        </p>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
